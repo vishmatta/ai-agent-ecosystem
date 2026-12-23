@@ -7,15 +7,15 @@ landscapes:
   - title: Code Frameworks
     href: /build/agent-frameworks/code-frameworks
     stats:
-      - { value: 18, label: frameworks catalogued }
+      - { value: 19, label: frameworks catalogued }
       - { value: 2, label: commercial }
-      - { value: 15, label: open source }
+      - { value: 16, label: open source }
       - { value: 2, label: legacy }
   - title: No-code / Low-code Builders
     href: /build/agent-frameworks/no-code-builders
     stats:
-      - { value: 9, label: builders catalogued }
-      - { value: 7, label: commercial }
+      - { value: 10, label: builders catalogued }
+      - { value: 8, label: commercial }
       - { value: 1, label: open source }
       - { value: 1, label: legacy }
 deck: >-
@@ -61,6 +61,6 @@ In production, a framework is usually paired with a managed runtime to host the 
 
 Consolidation is under way. Microsoft Agent Framework 1.0 (April 2026) replaced AutoGen and Semantic Kernel; AutoGen now continues only as a community-managed codebase in maintenance mode, and AG2 carries its classic agent classes forward.
 
-Model vendors' SDKs are absorbing harness features. The Claude Agent SDK ships Claude Code's file tools, permissions, subagents, and hooks as a library. Open-source frameworks increasingly come with a hosted commercial layer for deployment and observability, such as LangSmith Deployment for LangGraph and Mastra Platform for Mastra.
+Model vendors' SDKs are absorbing harness features. The Claude Agent SDK ships Claude Code's file tools, permissions, subagents, and hooks as a library. Open-source frameworks increasingly come with a hosted commercial layer for deployment and observability, such as LangSmith Agent Server for LangGraph and Mastra Platform for Mastra.
 
 Low-code builders are under pressure from coding agents: Flowise's maintainers cited developers moving complex work to coding agents when they wound it down.
