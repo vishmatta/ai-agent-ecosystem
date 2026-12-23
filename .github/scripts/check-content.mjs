@@ -15,9 +15,14 @@
 //      must match the Landscape page it links to. A product listed in two
 //      buckets counts once in the total ("… catalogued") and once in each
 //      bucket (docs/content.md → Frontmatter).
+//   3. Tags: every frontmatter tag must be a name in planning/taxonomy/tags.md,
+//      spelled exactly. Quartz slugifies tags, so a wrong case would still
+//      build, but one spelling per tag keeps the pages greppable. It can't
+//      catch a page that lacks a tag it should have.
 
 import fs from "node:fs"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
 
 const RULES = [
@@ -87,7 +92,9 @@ function checkLandscapeCounts(file, fm) {
   for (const card of fm.landscapes ?? []) {
     const target = card.href && sourceFor(card.href)
     if (!target) {
-      problems.push(`${file}: Landscape card "${card.title}" links to ${card.href}, which has no page.`)
+      problems.push(
+        `${file}: Landscape card "${card.title}" links to ${card.href}, which has no page.`,
+      )
       continue
     }
     const actual = countEntries(target)
@@ -95,14 +102,55 @@ function checkLandscapeCounts(file, fm) {
       const label = String(stat.label)
       const key = label.endsWith("catalogued") ? "total" : label
       if (!(key in actual)) {
-        problems.push(`${file}: unknown stat label "${label}" on "${card.title}"; use "… catalogued", commercial, open source, or legacy.`)
+        problems.push(
+          `${file}: unknown stat label "${label}" on "${card.title}"; use "… catalogued", commercial, open source, or legacy.`,
+        )
       } else if (Number(stat.value) !== actual[key]) {
-        problems.push(`${file}: "${card.title}" says ${stat.value} ${label}, but ${target} has ${actual[key]}.`)
+        problems.push(
+          `${file}: "${card.title}" says ${stat.value} ${label}, but ${target} has ${actual[key]}.`,
+        )
       }
     }
   }
 }
 
+// The tag vocabulary. Resolved from this script rather than the working
+// directory, and an unreadable or empty list is an error: either way the check
+// would otherwise pass without checking anything.
+const TAGS_FILE = "planning/taxonomy/tags.md"
+
+function loadKnownTags() {
+  const file = fileURLToPath(new URL(`../../${TAGS_FILE}`, import.meta.url))
+  const tags = new Set()
+  if (fs.existsSync(file)) {
+    for (const line of fs.readFileSync(file, "utf8").split("\n")) {
+      // A top-level bullet, minus any description after " - ", " – ", " — " or ": ".
+      const bullet = line.match(/^[-*] (.+)$/)
+      if (bullet) tags.add(bullet[1].split(/\s+[-–—]\s+|:\s+/)[0].trim())
+    }
+  }
+  if (tags.size === 0) problems.push(`${TAGS_FILE}: no tags found, so page tags can't be checked.`)
+  return tags
+}
+
+// The tags Quartz reads from a page: `tags`, else its alias `tag`, as a list or
+// a comma-separated string.
+function tagsOf(fm) {
+  const value = fm.tags ?? fm.tag ?? []
+  const list = Array.isArray(value) ? value : String(value).split(",")
+  return list.map((tag) => String(tag).trim()).filter(Boolean)
+}
+
+function checkTags(file, fm, knownTags) {
+  if (knownTags.size === 0) return // already reported once
+  for (const tag of tagsOf(fm)) {
+    if (!knownTags.has(tag)) {
+      problems.push(`${file}: unknown tag "${tag}"; use a name from ${TAGS_FILE}, spelled exactly.`)
+    }
+  }
+}
+
+const knownTags = loadKnownTags()
 const files = markdownFiles(root)
 for (const file of files) {
   const text = fs.readFileSync(file, "utf8")
@@ -113,7 +161,9 @@ for (const file of files) {
       }
     }
   })
-  checkLandscapeCounts(file, frontmatter(text))
+  const fm = frontmatter(text)
+  checkLandscapeCounts(file, fm)
+  checkTags(file, fm, knownTags)
 }
 
 if (problems.length) {
@@ -122,4 +172,6 @@ if (problems.length) {
   console.log(`\nContent check failed: ${problems.length} problem(s).`)
   process.exit(1)
 }
-console.log(`Content check passed: ${files.length} pages, ${RULES.length} line rules, Landscape counts match.`)
+console.log(
+  `Content check passed: ${files.length} pages, ${RULES.length} line rules, Landscape counts match, tags known.`,
+)
