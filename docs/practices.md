@@ -184,8 +184,8 @@ git history and PRs already hold those.
 - Delete `public/` before a verification build. `verify-build.mjs` checks
   whatever is in `public/`, so after a failed build it can pass against the
   previous build's output (#121).
-- npm 11 warns that the install scripts of esbuild, sharp, @parcel/watcher
-  and fsevents aren't approved. That's expected: the build uses their
+- npm 11 warns that the install scripts of esbuild, @parcel/watcher and
+  fsevents (on macOS) aren't approved. That's expected: the build uses their
   prebuilt binaries, and skipping the scripts is the safer default. Don't
   approve them just to silence the warning.
 - Refer to a page that doesn't exist yet in plain text, not a link. A wikilink
@@ -213,10 +213,10 @@ git history and PRs already hold those.
   `Sandboxes` — so inferring from titles overstates how complete the taxonomy
   is.
 - A name in `planning/taxonomy/tags.md` isn't a tag in use. Grep before relying
-  on one or extending the set: most of the list is applied to nothing, and
-  `check-content.mjs` doesn't validate tags, so an unused or misspelled one
-  fails silently. Adding a name to that file and applying it across the
-  Landscapes are separate jobs of very different size.
+  on one or extending the set: most of the list is applied to nothing.
+  `check-content.mjs` fails a tag that isn't on the list, but not a page that
+  lacks a tag it should have. Adding a name to that file and applying it across
+  the Landscapes are separate jobs of very different size.
 - Don't bundle several names into one tag with a slash, and check that an
   abbreviation isn't already taken. A tag has to mean one thing to filter
   anything: "ACP" is both Agent Client Protocol, as §1 cites it, and Agentic
