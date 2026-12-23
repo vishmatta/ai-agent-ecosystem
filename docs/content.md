@@ -214,6 +214,9 @@ upgrades: # optional; oldest first
     to: lived
     date: "2026-11-10" # a quoted YYYY-MM-DD string, read as a string
     note: "Reproduced on <named project>; outcome stated in the body."
+retired: # optional; only when the call no longer holds
+  date: "2027-03-02" # a quoted YYYY-MM-DD string, read as a string
+  reason: "One line on what changed."
 ```
 
 `tags` and `aliases` work as on other pages. Do not add `deck`, `concepts`,
@@ -235,8 +238,13 @@ and leave the original reasoning in the body, so the page records the call and
 how it aged. **CI (#150):** each entry has `from`, `to`, `date` and `note`.
 `from` and `to` are grades, ordered by strength `derived`, `observed`,
 `lived`, and `to` is stronger than `from`. Entries run oldest first, the last
-entry's `to` equals `evidence`, and `note` is one line. A claim that stops
-holding is the owner's call and `upgrades` does not cover it.
+entry's `to` equals `evidence`, and `note` is one line.
+
+A call that stops holding is retired, never downgraded: add `retired` and
+change nothing else, so the page keeps its URL, its body and its `evidence`
+grade, and shows a notice with the date and reason. Retiring a playbook is the
+owner's decision. **CI (#150):** `retired`, when present, has `date` and
+`reason`, and `reason` is one line.
 
 ## Page bodies
 
