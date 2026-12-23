@@ -200,7 +200,9 @@ for (const file of pages) {
     if (content === undefined) continue
     descriptionsChecked++
     if (BEAT_KEY_LEAK.test(content)) {
-      fail(`${page}: ${label} starts with a beat key glued to the heading ("${content.slice(0, 40)}…").`)
+      fail(
+        `${page}: ${label} starts with a beat key glued to the heading ("${content.slice(0, 40)}…").`,
+      )
     }
     if (content.includes(PLACEHOLDER)) {
       fail(`${page}: ${label} contains "${PLACEHOLDER}".`)
