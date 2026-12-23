@@ -47,8 +47,8 @@ jobs:
         run: npm ci
 
       # Mechanical content rules (no em dashes, no pipeline placeholders,
-      # Landscape counts that match their pages), checked against page sources
-      # before the slower build.
+      # Landscape counts that match their pages, tags on the taxonomy's list),
+      # checked against page sources before the slower build.
       - name: Check content
         run: node .github/scripts/check-content.mjs content
 
