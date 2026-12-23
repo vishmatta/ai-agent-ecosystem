@@ -61,6 +61,6 @@ In production, a framework is usually paired with a managed runtime to host the 
 
 Consolidation is under way. Microsoft Agent Framework 1.0 (April 2026) replaced AutoGen and Semantic Kernel; AutoGen now continues only as a community-managed codebase in maintenance mode, and AG2 carries its classic agent classes forward.
 
-Model vendors' SDKs are absorbing harness features. The Claude Agent SDK ships Claude Code's file tools, permissions, subagents, and hooks as a library. Open-source frameworks increasingly come with a hosted commercial layer for deployment and observability, such as LangSmith Deployment for LangGraph and Mastra Platform for Mastra.
+Model vendors' SDKs are absorbing harness features. The Claude Agent SDK ships Claude Code's file tools, permissions, subagents, and hooks as a library. Open-source frameworks increasingly come with a hosted commercial layer for deployment and observability, such as LangSmith Agent Server for LangGraph and Mastra Platform for Mastra.
 
 Low-code builders are under pressure from coding agents: Flowise's maintainers cited developers moving complex work to coding agents when they wound it down.
