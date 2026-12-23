@@ -79,11 +79,13 @@ Issues should be self-contained enough that no other context is needed.
 
 ## Rules that are easy to break
 
-- Commit as the person you're working for: the git identity already configured
-  on their machine. Never set or override `user.name`, `user.email`, or
-  `--author` to anyone else, the repo owner included. If no identity is
-  configured, stop and ask. Use a GitHub no-reply email rather than a personal
-  one, since the repo is public and `main` can't be rewritten.
+- Claude commits as `Claude <noreply@anthropic.com>`, not as the person it's
+  working for. If git is configured with another identity, pass this one per
+  commit and leave the config alone:
+  `git -c user.name=Claude -c user.email=noreply@anthropic.com commit`.
+  Everyone else, other agents included, commits with the identity already
+  configured on their machine; if there is none, stop and ask. Never use a
+  personal email, since the repo is public and `main` can't be rewritten.
 - Never rename the `quartz-build-check` job — the branch ruleset matches it by
   name. Never make `deploy.yml` a required check; it doesn't run on PRs.
 - Links rendered by components must be relative (`resolveRelative` from
