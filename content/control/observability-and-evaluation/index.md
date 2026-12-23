@@ -11,8 +11,8 @@ landscapes:
   - title: Evaluation Tools
     href: /control/observability-and-evaluation/evaluation-tools
     stats:
-      - { value: 7, label: tools catalogued }
-      - { value: 3, label: commercial }
+      - { value: 8, label: tools catalogued }
+      - { value: 4, label: commercial }
       - { value: 4, label: open source }
   - title: Code Review Tools
     href: /control/observability-and-evaluation/code-review-tools
