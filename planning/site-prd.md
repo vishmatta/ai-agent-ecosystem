@@ -18,7 +18,7 @@ Building real understanding of AI agent ecosystem tooling requires tracking a la
 - **Not a comprehensive, industry-authoritative reference.** Incompleteness at any given time is expected and stated on the home page, not something to apologize for or rush to close.
 - **Not designed around a cold-reader or recruiter audience.** Usable by them incidentally; never the reason a decision gets made.
 - **Not covering AI Transformation, adoption, or change-management content.** Decided as its own future site, on voice/genre grounds — this site is reference-style and neutral, that content is naturally narrative and opinionated. See `site-content-plan-v2.md` §1 for the full reasoning; revisit only if that content turns out to want the same reference-catalog shape (e.g. a taxonomy of adoption frameworks) rather than narrative writing.
-- **Not a blog or general opinion platform, in this version.** A future "Blog" nav slot has already been anticipated in draft nav work, but it's explicitly future, not MVP.
+- **Not a blog or general opinion platform, in this version.** A future "Blog" nav slot has already been anticipated in draft nav work, but it's explicitly future, not MVP. This non-goal is about voice, not subject. It governs the reference tiers; playbooks under a section's `playbooks/` folder state a call, its boundary and its evidence, and are bounded rather than general. Anything opinionated outside that shape is still the Blog slot's.
 - **Not accepting public contributions or feedback in this version.** The idea of eventually taking issues/PRs on a public repo has been noted as an internal, undecided consideration — not promised anywhere on the site, not built now.
 
 ## 4. Success criteria
@@ -67,6 +67,9 @@ One line, not re-derived: the author, first and primarily, learning the space in
 - `site-content-plan-v2.md` — site architecture, page templates, navigation, and the full decision log
 
 ## Changelog
+
+**2026-12-23**
+- Scoped the "Not a blog or general opinion platform" non-goal in §3 to the reference tiers, so playbooks (#146) are in scope. The wording is the owner's choice, recorded on #146
 
 **2026-09-09 — v1 draft**
 - Initial PRD drafted, sequenced deliberately after the AI Transformation scope conversation so non-goals could be written with real content rather than left as a placeholder
