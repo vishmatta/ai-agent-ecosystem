@@ -23,7 +23,7 @@
 ### Where agent frameworks are heading
 - Consolidation: Microsoft Agent Framework 1.0 (April 2026) replaced AutoGen and Semantic Kernel. AutoGen now continues only as a community-managed codebase in maintenance mode, and AG2 carries its classic agent classes forward
 - Model vendors' SDKs are absorbing harness features — the Claude Agent SDK ships Claude Code's file tools, permissions, subagents, and hooks as a library
-- Open-source frameworks increasingly come with a hosted commercial layer for deployment and observability — LangSmith Deployment for LangGraph, Mastra Platform for Mastra
+- Open-source frameworks increasingly come with a hosted commercial layer for deployment and observability — LangSmith Agent Server for LangGraph, Mastra Platform for Mastra
 - Low-code builders are under pressure from coding agents: Flowise's maintainers cited developers moving complex work to coding agents when they wound it down
 
 ### Frameworks Landscape → (separate page)
@@ -39,7 +39,7 @@
   - [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)
   - [LangChain](https://www.langchain.com/langchain)
   - [LangGraph](https://www.langchain.com/langgraph) (LangChain)
-    - Graph orchestration with checkpointed, resumable state. Its commercial deployment layer is separately branded — see LangSmith Deployment in §13
+    - Graph orchestration with checkpointed, resumable state. Its commercial deployment layer is separately branded — see LangSmith Agent Server in §13
   - [Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview) (LangChain)
     - Open source (MIT) agent harness built on LangGraph, used as a library: planning, subagents, a virtual filesystem, and long-term memory
     - → the terminal coding agent built on it, Deep Agents Code, is listed in §1 Harnesses Landscape
@@ -83,7 +83,7 @@
   - [LangSmith Fleet](https://www.langchain.com/langsmith/fleet) (LangChain)
     - No-code platform for building and running agents from templates, with connected accounts and approvals for important actions
     - Formerly Agent Builder
-    - → part of LangSmith, with LangSmith Deployment in §13, LangSmith Sandboxes in §12, and LangSmith in §15
+    - → part of LangSmith, with LangSmith Agent Server in §13, LangSmith Sandboxes in §12, and LangSmith in §15
 - Open Source / Provider-agnostic
   - [Langflow](https://www.langflow.org/)
     - Visual builder for agents and LLM workflows; MIT-licensed
@@ -91,6 +91,9 @@
   - [Flowise](https://github.com/FlowiseAI/Flowise/discussions/6727) — visual drag-and-drop builder for LLM apps and agents, wound down in 2026: code freeze July 29, repo archived August 13, end of life August 31. Code remains Apache 2.0 and forkable
 
 ## Changelog
+
+**2026-12-23**
+- Updated the mentions of LangSmith Deployment to its new name, LangSmith Agent Server (§13, #125)
 
 **2026-11-12**
 - Added Deep Agents (LangChain) to Code Frameworks under Open Source / Provider-agnostic and LangSmith Fleet (LangChain) to No-code / Low-code Builders under Commercial, per #125. Deep Agents: its README calls it "an open source agent harness" and says it works with any LLM that supports tool calling; the repository and the `deepagents` packages on PyPI and npm are MIT. It sits here beside the Claude Agent SDK, which is also a harness shipped as a library; LangChain's docs file it under "agent harnesses", so the owner may prefer §1 (raised on #125). Linked to the docs overview, which the package's PyPI metadata names as its homepage. LangSmith Fleet: the docs page says "Agent Builder is now LangSmith Fleet" and calls it a no-code platform; linked to LangChain's product page, which LangChain's own `deepagents` examples README links. Neither link could be loaded from the session that made the change (network policy)

@@ -16,7 +16,7 @@ type: landscape
 - [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)
 - [LangChain](https://www.langchain.com/langchain)
 - [LangGraph](https://www.langchain.com/langgraph) (LangChain)
-  - Graph orchestration with checkpointed, resumable state. Its commercial deployment layer, LangSmith Deployment, is separately branded (see the [[run/agent-operations/landscape|Operations and Deployment Landscape]])
+  - Graph orchestration with checkpointed, resumable state. Its commercial deployment layer, LangSmith Agent Server, is separately branded (see the [[run/agent-operations/landscape|Operations and Deployment Landscape]])
 - [Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview) (LangChain)
   - Open source (MIT) agent harness built on LangGraph, used as a library: planning, subagents, a virtual filesystem, and long-term memory. The terminal coding agent built on it, Deep Agents Code, is listed in the [[build/agent-harnesses/landscape|Harnesses Landscape]]
 - [CrewAI](https://crewai.com/)

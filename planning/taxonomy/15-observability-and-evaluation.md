@@ -62,7 +62,7 @@
 **Observability Tools**
 - Commercial / Proprietary
   - [LangSmith](https://www.langchain.com/langsmith/observability) (LangChain)
-    - → LangSmith Evaluation is listed under Evaluation Tools below, and LangSmith Deployment in §13
+    - → LangSmith Evaluation is listed under Evaluation Tools below, and LangSmith Agent Server in §13
   - [Braintrust](https://www.braintrust.dev/)
   - [Weave](https://wandb.ai/site/weave/) (Weights & Biases)
   - [Datadog Agent Observability](https://www.datadoghq.com/product/llm-observability/)
@@ -129,6 +129,9 @@
   - [τ-bench](https://www.taubench.com/)
 
 ## Changelog
+
+**2026-12-23**
+- Updated the mention of LangSmith Deployment to its new name, LangSmith Agent Server (§13, #125)
 
 **2026-11-12**
 - Added LangSmith Evaluation (LangChain) under Evaluation Tools, Commercial / Proprietary, per #125. Its docs page (`langsmith/evaluation` in the `langchain-ai/docs` source) is titled "LangSmith Evaluation" and describes offline and online evaluation against datasets. Linked to that docs page, not the marketing page from the issue (`www.langchain.com/langsmith/evaluation`); neither could be loaded from the session that made the change (network policy)

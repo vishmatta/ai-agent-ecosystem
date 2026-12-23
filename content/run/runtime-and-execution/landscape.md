@@ -15,7 +15,7 @@ type: landscape
 - [Azure Container Apps dynamic sessions](https://learn.microsoft.com/en-us/azure/container-apps/sessions) (Microsoft)
 - [LangSmith Sandboxes](https://docs.langchain.com/langsmith/sandboxes) (LangChain)
   - Managed isolated environments in which agents run code and use a filesystem
-  - Part of LangSmith, with LangSmith Deployment in the [[run/agent-operations/landscape|Operations and Deployment Landscape]] and LangSmith Evaluation in [[control/observability-and-evaluation/evaluation-tools|Evaluation Tools]]
+  - Part of LangSmith, with LangSmith Agent Server in the [[run/agent-operations/landscape|Operations and Deployment Landscape]] and LangSmith Evaluation in [[control/observability-and-evaluation/evaluation-tools|Evaluation Tools]]
 
 ## Open Source / Provider-agnostic
 
