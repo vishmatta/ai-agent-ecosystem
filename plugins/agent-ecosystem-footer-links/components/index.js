@@ -1,19 +1,13 @@
 import { h } from "preact"
 import { resolveRelative } from "@quartz-community/utils"
-
 /**
  * FooterLinks — low-emphasis internal links in the footer.
  *
- * The vendor `@quartz-community/footer` plugin renders its `links` option
- * verbatim as `<a href>`, with no path resolution, so it only works for
- * external URLs (see its own GitHub entry). An internal page needs
- * `resolveRelative`, the same helper the stage nav and breadcrumbs use,
- * because the site is served from a subpath and the footer renders at a
- * different depth on every page. This is a second, sibling footer
- * component for exactly that case.
+ * Internal links need path resolution because the website
+ * is hosted inside a subfolder on GitHub Pages.
  *
- * Two entries: the how-to-use-this-site page (#9) and the public
- * classification page (#18). Targets are slugs from the site root.
+ * These links point to the how-to-use-this-site
+ * and how-we-classify pages.
  */
 const LINKS = [
   { label: "How to use this site", target: "how-to-use-this-site" },
@@ -21,13 +15,32 @@ const LINKS = [
 ]
 
 const FooterLinks = () => {
-  const Component = ({ fileData, displayClass }) => {
+  const Component = ({ fileData, displayClass, cfg, ctx }) => {
     const slug = fileData?.slug ?? ""
+
+    const basePath =
+      ctx.argv.serve || !cfg.baseUrl
+        ? ""
+        : new URL(`https://${cfg.baseUrl}`).pathname.replace(/\/$/, "")
+
     return h(
       "ul",
       { class: `footer-links ${displayClass ?? ""}` },
       LINKS.map(({ label, target }) =>
-        h("li", {}, h("a", { href: resolveRelative(slug, target) }, label)),
+        h(
+          "li",
+          {},
+          h(
+            "a",
+            {
+              href:
+                slug === "404"
+                  ? `${basePath}/${target}`
+                  : resolveRelative(slug, target),
+            },
+            label,
+          ),
+        ),
       ),
     )
   }
